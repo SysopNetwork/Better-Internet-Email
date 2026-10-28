@@ -1,0 +1,97 @@
+BETTER INTERNET EMAIL - RECEIVING (SNBIEMLR) - Version 1.0.0
+Copyright (C) 2026 Sysop Network.  Released under the MIT License.
+========================================================================
+
+WHAT IT DOES
+
+  Brings Internet e-mail into your users' BBS e-mail without running a
+  mail server on the BBS.  Every address at your domain is delivered by
+  your mail host into one "catch-all" mailbox; this module checks that
+  mailbox every few minutes (POP3, normally over TLS on port 995) and
+  puts each message into the matching user's BBS e-mail.
+
+  Users are found the same way GALSMTP finds them: by User-ID or alias,
+  and postmaster/root/MAILER-DAEMON reach the Sysop.  GALSMTP's own
+  SMTP server can stay switched off.  Outgoing mail is handled by the
+  Better SMTP Relay module (SNBSMTPR); together they are Better
+  Internet Email.
+
+  A message is deleted from the mailbox only after it is in BBS e-mail.
+  If the board stops part-way, nothing is lost.
+
+REQUIREMENTS
+
+  - The Major BBS v10 with GALSMTP installed (its SMTP server may be
+    off).
+  - A domain whose mail host offers a catch-all mailbox with POP3
+    access.
+
+INSTALLING
+
+  1. Copy SNBIEMLR.DLL, SNBIEMLR.MDF, SNBIEMLR.MSG and SNBIEMLR.RLN
+     into the BBS directory.
+  2. Add "Better Internet Email" to a Sysop-only menu with the Menu
+     Tree Editor.
+  3. Restart the BBS.
+
+  Receiving starts switched OFF.  Configure it, press C to check the
+  mailbox once, then turn it on.
+
+SETTINGS
+
+  Enter the module from the menu (the SYSOP key is required) and type a
+  setting's number to change it.  Changes take effect at once.  The
+  settings are on two pages (1-11 mailbox, 12-21 delivery and
+  logging); press N to switch.  ? at a setting's prompt explains it; at
+  the menu, H shows a quick start and H 9 (any number) explains a
+  setting.
+
+   1 Receiving enabled        YES/NO
+   2 POP3 server              e.g. pop.example.com
+   3 POP3 port                usually 995
+   4 Security                 TLS (995), STARTTLS (110) or NONE
+   5 Verify TLS certificate   leave YES
+   6 Mailbox user name        the catch-all login
+   7 Mailbox password         never displayed
+   8 Check every (minutes)    default 5
+   9 Mail for unknown users   DELETE, SYSOP (notice to the Sysop),
+                              SENDER (reply to the sender) or BOTH
+  10 Match user names only    YES: the name before the @ is all that
+                              counts
+  11 Largest message (KB)     larger mail is not downloaded; the user
+                              gets a short note instead
+  12 Messages per check       default 50
+  13 Sender lines at top      From and Date lines above the text
+  14 Keep Internet headers    for the "Internet Headers" view
+  15 Key needed to receive    - = everyone
+  16 Wrap column              0 = off
+  17 Timeout (seconds)
+  18 Audit received mail
+  19 Audit unknown-user mail
+  20 Audit mailbox errors
+  21 Transcript log file      SNBIEMLR.LOG in the BBS folder
+
+  At the menu, C checks the mailbox now, even with receiving off.
+
+WHAT USERS SEE
+
+  - Plain text.  HTML-only mail is turned into text; links show their
+    address.  Characters are converted to the BBS character set, and
+    terminal control codes are removed.
+  - One attached file per BBS message: a single attachment is kept as
+    is (with a DOS 8.3 name); several are put together in ATTACHED.ZIP.
+  - Long mail arrives as several BBS messages ("part 1 of 3" ...).
+
+FILES
+
+  SNBIEMLR.DAT    settings (created on first start)
+  SNBIEMLR\       downloaded mail waiting to be imported, and DONE.LST
+                  (messages to delete from the mailbox on the next check)
+  SNBIEMLR.LOG    transcript, only while setting 21 is YES
+
+SUPPORT
+
+  https://github.com/SysopNetwork/Better-Internet-Email/issues
+
+Better Internet Email is developed and maintained by Mark Laudenbach at
+Sysop Network.

@@ -1,0 +1,34 @@
+/* SNBSMTPR.RC - Windows version resource for SNBSMTPR.DLL */
+/* The version numbers come from SBVER.H, the single source of truth. */
+
+#include <winver.h>
+#include "SBVER.H"
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION    SBVER_NUMS
+ PRODUCTVERSION SBVER_NUMS
+ FILEFLAGSMASK  0x3fL
+ FILEFLAGS      0x0L
+ FILEOS         0x40004L
+ FILETYPE       0x2L
+ FILESUBTYPE    0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "CompanyName",      "Sysop Network"
+            VALUE "FileDescription",  "Better SMTP Relay for The Major BBS v10"
+            VALUE "FileVersion",      SBVER_DOTTED
+            VALUE "InternalName",     SBMODNAME
+            VALUE "LegalCopyright",   SBCOPYRIGHT
+            VALUE "OriginalFilename", "SNBSMTPR.DLL"
+            VALUE "ProductName",      SBPRODUCT
+            VALUE "ProductVersion",   SBVER_STR
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END

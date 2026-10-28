@@ -1,0 +1,6 @@
+; SNBSMTPR_EXP.DEF - exports for SNBSMTPR.DLL
+; Better SMTP Relay - Copyright (C) 2026 Sysop Network
+; The BBS finds the module by looking up _init__snbsmtpr.
+LIBRARY SNBSMTPR.DLL
+EXPORTS
+    _init__snbsmtpr=init__snbsmtpr    @1

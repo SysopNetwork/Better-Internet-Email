@@ -1,0 +1,27 @@
+; SNBSMTPR.MDF - Better SMTP Relay
+
+Module Name: Better SMTP Relay
+
+Developer: Sysop Network
+
+Requires:
+Replaces:
+
+Install:
+
+Online user manual: SNBSMTPR.RLN
+
+DLLs: SNBSMTPR
+MSGs: SNBSMTPR
+
+Btrieve page size: 2048
+Btrieve files:     1
+
+Cleanup:
+
+Event-1:
+Event-2:
+Event-3:
+Event-4:
+
+Add-On Utility:

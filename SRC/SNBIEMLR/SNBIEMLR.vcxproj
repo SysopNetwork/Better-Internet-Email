@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+
+  <!-- Developer-local SDK path (Local.props is not committed; see Local.props.example) -->
+  <Import Project="..\Local.props" Condition="exists('..\Local.props')" />
+
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>16.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{3F6B2C1E-8A4D-4C7E-9B15-2E7D0A6C4B91}</ProjectGuid>
+    <RootNamespace>SNBIEMLR</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <ProjectName>SNBIEMLR</ProjectName>
+  </PropertyGroup>
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>NotSet</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
+    <CharacterSet>NotSet</CharacterSet>
+  </PropertyGroup>
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
+  <PropertyGroup Label="UserMacros" />
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <LinkIncremental>false</LinkIncremental>
+    <OutDir>$(ProjectDir)..\..\BUILD\SNBIEMLR\Debug\</OutDir>
+    <IntDir>$(ProjectDir)..\..\BUILD\SNBIEMLR\Debug\Intermediate\</IntDir>
+    <TargetName>SNBIEMLR</TargetName>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <LinkIncremental>false</LinkIncremental>
+    <OutDir>$(ProjectDir)..\..\BUILD\SNBIEMLR\Release\</OutDir>
+    <IntDir>$(ProjectDir)..\..\BUILD\SNBIEMLR\Release\Intermediate\</IntDir>
+    <TargetName>SNBIEMLR</TargetName>
+  </PropertyGroup>
+
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>false</SDLCheck>
+      <PreprocessorDefinitions>WIN32;GCWINNT;GCMVC;BBSVER=1000;USE_DEF_FILE;_CRT_SECURE_NO_WARNINGS;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;__BUILDV10MODULE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>$(ProjectDir)..;$(MBBS10SDK)inc;$(MBBS10SDK)inc\msg\v10;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <StructMemberAlignment>8Bytes</StructMemberAlignment>
+      <!-- /J: char is unsigned, required by the MBBS SDK -->
+      <AdditionalOptions>/J %(AdditionalOptions)</AdditionalOptions>
+      <!-- static runtime: no VCRUNTIME140.DLL needed on the BBS server -->
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>$(MBBS10SDK)lib\importlibs;$(MBBS10SDK)lib\v10;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>wgserver_lib.lib;galgsbl_lib.lib;galme_lib.lib;galsmtp_lib.lib;ws2_32.lib;secur32.lib;bcrypt.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <ModuleDefinitionFile>SNBIEMLR_EXP.DEF</ModuleDefinitionFile>
+      <OptimizeReferences>false</OptimizeReferences>
+      <EnableCOMDATFolding>false</EnableCOMDATFolding>
+      <GenerateMapFile>true</GenerateMapFile>
+      <!-- embed only the .pdb file name, never this machine's build path -->
+      <AdditionalOptions>/PDBALTPATH:%_PDB% %(AdditionalOptions)</AdditionalOptions>
+    </Link>
+    <PostBuildEvent>
+      <Message>Copy the matching .MSG and .MDF next to the DLL</Message>
+      <Command>copy /y "$(ProjectDir)SNBIEMLR.MSG" "$(OutDir)" &gt;nul &amp;&amp; copy /y "$(ProjectDir)SNBIEMLR.MDF" "$(OutDir)" &gt;nul</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>false</SDLCheck>
+      <PreprocessorDefinitions>WIN32;GCWINNT;GCMVC;BBSVER=1000;USE_DEF_FILE;_CRT_SECURE_NO_WARNINGS;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;__BUILDV10MODULE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>$(ProjectDir)..;$(MBBS10SDK)inc;$(MBBS10SDK)inc\msg\v10;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <StructMemberAlignment>8Bytes</StructMemberAlignment>
+      <!-- /J: char is unsigned, required by the MBBS SDK -->
+      <AdditionalOptions>/J %(AdditionalOptions)</AdditionalOptions>
+      <!-- static runtime: no VCRUNTIME140.DLL needed on the BBS server -->
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>$(MBBS10SDK)lib\importlibs;$(MBBS10SDK)lib\v10;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>wgserver_lib.lib;galgsbl_lib.lib;galme_lib.lib;galsmtp_lib.lib;ws2_32.lib;secur32.lib;bcrypt.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <ModuleDefinitionFile>SNBIEMLR_EXP.DEF</ModuleDefinitionFile>
+      <OptimizeReferences>true</OptimizeReferences>
+      <EnableCOMDATFolding>false</EnableCOMDATFolding>
+      <GenerateMapFile>true</GenerateMapFile>
+      <!-- embed only the .pdb file name, never this machine's build path -->
+      <AdditionalOptions>/PDBALTPATH:%_PDB% %(AdditionalOptions)</AdditionalOptions>
+    </Link>
+    <PostBuildEvent>
+      <Message>Copy the matching .MSG and .MDF next to the DLL</Message>
+      <Command>copy /y "$(ProjectDir)SNBIEMLR.MSG" "$(OutDir)" &gt;nul &amp;&amp; copy /y "$(ProjectDir)SNBIEMLR.MDF" "$(OutDir)" &gt;nul</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+
+  <ItemGroup>
+    <ClCompile Include="SNBIEMLR.C" />
+    <ClCompile Include="IEWORK.C" />
+    <ClCompile Include="IEPOP3.C" />
+    <ClCompile Include="IEMSG.C" />
+    <ClCompile Include="IETEXT.C" />
+    <ClCompile Include="IESPOOL.C" />
+    <ClCompile Include="..\SBNET.C" />
+    <ClCompile Include="..\SBUTIL.C" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="SNBIEMLR.H" />
+    <ClInclude Include="IEVER.H" />
+    <ClInclude Include="IEWORK.H" />
+    <ClInclude Include="IEPOP3.H" />
+    <ClInclude Include="IEMSG.H" />
+    <ClInclude Include="IESPOOL.H" />
+    <ClInclude Include="..\SBNET.H" />
+    <ClInclude Include="..\SBUTIL.H" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="SNBIEMLR.RC" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="SNBIEMLR.MSG" />
+    <None Include="SNBIEMLR.MDF" />
+    <None Include="SNBIEMLR_EXP.DEF" />
+  </ItemGroup>
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets" />
+</Project>

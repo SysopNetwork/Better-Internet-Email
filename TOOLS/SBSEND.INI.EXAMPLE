@@ -1,0 +1,62 @@
+; SBSEND.INI.EXAMPLE - settings for the SBSEND relay test tool
+;
+; Copy this file to SBSEND.INI (next to SBSEND.EXE) and fill in your own
+; values.  SBSEND.INI holds a password: never commit or share it.
+
+[relay]
+host=YOUR_RELAY_HOST
+user=YOUR_USERNAME
+pass=YOUR_PASSWORD
+
+; name sent in EHLO (your BBS's Internet host name)
+helo=bbs.example.com
+
+; envelope sender and recipient for "SBSEND send"
+from=sysop@example.com
+; display name shown in the From: header
+fromname=My BBS
+; optional Reply-To address
+replyto=
+; optional file to attach to test messages
+attach=
+to=you@example.com
+
+; seconds to wait for each step
+timeout=30
+
+; 1 = check the relay's TLS certificate (recommended), 0 = skip the check
+verify=1
+
+; 1 = print the full SMTP conversation in "matrix" mode too
+verbose=0
+
+[api]
+; SMTP2GO API host (regional hosts: us-api, eu-api, au-api.smtp2go.com)
+host=api.smtp2go.com
+key=YOUR_API_KEY
+
+[sendgrid]
+; SendGrid API host (EU regional subusers: api.eu.sendgrid.com)
+host=api.sendgrid.com
+; API key with Mail Send permission
+key=YOUR_SENDGRID_API_KEY
+; 1 = SendGrid checks the request but sends nothing
+sandbox=0
+
+[mailgun]
+; Mailgun API host: api.mailgun.net (US) or api.eu.mailgun.net (EU)
+host=api.mailgun.net
+; sending domain set up in Mailgun, e.g. mg.example.com
+domain=YOUR_MAILGUN_DOMAIN
+; API key or domain sending key
+key=YOUR_MAILGUN_API_KEY
+; 1 = Mailgun accepts the message but does not deliver it
+testmode=0
+
+[brevo]
+; Brevo API host
+host=api.brevo.com
+; API key (xkeysib-...); the account must allow this PC's IP address
+key=YOUR_BREVO_API_KEY
+; 1 = Brevo checks the request but sends nothing (X-Sib-Sandbox: drop)
+sandbox=0

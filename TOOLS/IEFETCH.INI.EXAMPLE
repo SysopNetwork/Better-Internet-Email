@@ -1,0 +1,24 @@
+; IEFETCH.INI.EXAMPLE - settings for the IEFETCH mailbox test tool
+;
+; Copy this file to IEFETCH.INI (next to IEFETCH.EXE) and fill in your own
+; values.  IEFETCH.INI holds a password: never commit or share it.  The
+; password can be left out here and given in the IEFETCH_PASS environment
+; variable instead.
+
+[pop3]
+host=YOUR_POP3_HOST
+; 995 with security=tls, or 110 with starttls or none
+port=995
+; tls, starttls or none
+security=tls
+user=YOUR_MAILBOX@example.com
+pass=YOUR_PASSWORD
+
+; seconds to wait for each step
+timeout=30
+
+; 1 = check the server's TLS certificate (recommended), 0 = skip the check
+verify=1
+
+; 1 = print the POP3 conversation (the password is masked)
+trace=1

@@ -1,0 +1,6 @@
+; SNBIEMLR_EXP.DEF - exports for SNBIEMLR.DLL
+; Better Internet Email - Copyright (C) 2026 Sysop Network
+; The BBS finds the module by looking up _init__snbiemlr.
+LIBRARY SNBIEMLR.DLL
+EXPORTS
+    _init__snbiemlr=init__snbiemlr    @1

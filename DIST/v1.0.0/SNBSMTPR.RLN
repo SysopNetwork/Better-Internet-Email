@@ -1,0 +1,119 @@
+BETTER SMTP RELAY (SNBSMTPR) - Version 1.0.0
+Copyright (C) 2026 Sysop Network.  Released under the MIT License.
+========================================================================
+
+WHAT IT DOES
+
+  Sends your users' outgoing Internet e-mail (mail written to IN:
+  addresses) through a relay service such as SMTP2GO, SendGrid,
+  Mailgun or Brevo,
+  using an authenticated SMTP login over TLS, or the relay's HTTP API.
+
+  GALSMTP still handles the IN: prefix and all incoming mail.  This
+  module plugs into GALSMTP and takes over outgoing delivery only.  If
+  it is switched off, or cannot queue a message, GALSMTP sends the
+  message the way it always has.
+
+REQUIREMENTS
+
+  - The Major BBS v10, with GALSMTP installed and outbound SMTP turned
+    on (SMTPONL=YES).  GALSMTP only hands outgoing mail to this module
+    while its own sender is on; to stop direct sending, use setting 22.
+  - An account with a relay service, and a sender address or domain
+    verified with that service.
+
+INSTALLING
+
+  1. Copy SNBSMTPR.DLL, SNBSMTPR.MDF, SNBSMTPR.MSG and SNBSMTPR.RLN
+     into the BBS directory.
+  2. Add "Better SMTP Relay" to a Sysop-only menu with the Menu
+     Tree Editor.
+  3. Restart the BBS.
+
+  Relay delivery starts switched OFF.  Configure it, then turn it on.
+
+SETTINGS
+
+  Enter the module from the menu (the SYSOP key is required) and type a
+  setting's number to change it.  Changes take effect at once.  The
+  settings are on two pages (1-11 relay connection, 12-22 sending
+  and logging); press N to switch.  Any number works from either page.
+
+  Settings with fixed choices (YES/NO, method, security) list them,
+  numbered, with a short description: type the number or the name.
+  ? at a setting's prompt explains it; at the menu, H shows a quick
+  start and H 12 (any number) explains a setting.
+  method show "(not used with ...)"; the status line says what is
+  still missing.
+
+   1 Relay delivery enabled   YES/NO
+   2 Delivery method          SMTP, SMTP2GO, SENDGRID, MAILGUN or
+                              BREVO (all but SMTP use the
+                              provider's HTTP API)
+   3 SMTP relay host          e.g. mail.smtp2go.com
+   4 SMTP relay port          e.g. 587 or 2525 (STARTTLS), 465 (TLS)
+   5 SMTP security            NONE, STARTTLS or TLS (also "SSL")
+   6 Verify TLS certificate   leave YES
+   7 SMTP user name           relay login
+   8 SMTP password            never displayed
+   9 API host                 filled in by setting 2 (e.g.
+                              api.brevo.com); EU Mailgun domains
+                              use api.eu.mailgun.net
+  10 API key                  never displayed
+  11 Mailgun domain           Mailgun only: the sending domain set
+                              up in Mailgun, e.g. mg.yourbbs.com
+  12 From address             your verified sender address (blank =
+                              send from each user's own BBS address)
+  13 From name                {USER} = User-ID, {BBS} = BBS name
+  14 Reply-To address         blank = automatic (the user's own
+                              address when a From address is set),
+                              NONE = no Reply-To, or an address
+  15 EHLO name                blank = the BBS's mail host name
+  16 Retry interval           minutes between attempts
+  17 Give up after            hours before mail is returned
+  18 Timeout                  seconds to wait for each step
+  19 Audit successful sends   YES/NO
+  20 Audit delivery failures  YES/NO
+  21 Transcript log file      YES/NO (writes SNBSMTPR.LOG)
+  22 Hold mail when relay off NO  = if the relay cannot take a message,
+                                    GALSMTP sends it directly
+                              YES = GALSMTP never sends Internet mail;
+                                    it waits for the relay (setting 1
+                                    becomes a pause switch)
+
+  With a From address set, mail goes out from that address and the
+  user's own address is used as Reply-To, so replies still reach them.
+
+COMMANDS
+
+  N  Switch between the two settings pages
+  T  Send a test message through the full delivery path
+  Q  Show queued mail with the last result for each message
+  R  Retry all queued mail now
+  X  Exit
+
+WHAT HAPPENS TO A MESSAGE
+
+  Mail waits in the SNBSMTPR\ folder until it is delivered, so nothing
+  is lost if the BBS restarts.  Connection, encryption and login
+  problems are retried at the retry interval; a wrong password only
+  delays mail until you fix it.  Mail the relay refuses, or that cannot
+  be delivered within the give-up time, is returned to the sender in
+  their BBS mailbox with the reason.
+
+TROUBLESHOOTING
+
+  - "SMTP RELAY INACTIVE" in the Audit Trail: GALSMTP's outbound SMTP
+    is off, or MG/I handles Internet mail.
+  - "wrong port or security mode": port 465 needs TLS; ports 587 and
+    2525 need STARTTLS.
+  - "535 Incorrect authentication data": wrong user name or password.
+  - Turn on the transcript log to see each conversation with the relay.
+    Passwords and API keys are never written to it.
+
+SUPPORT
+
+  https://github.com/SysopNetwork/Better-Internet-Email/issues
+
+Better SMTP Relay is developed and maintained by Mark Laudenbach at
+Sysop Network.

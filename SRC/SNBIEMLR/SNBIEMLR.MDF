@@ -1,0 +1,27 @@
+; SNBIEMLR.MDF - Better Internet Email (receiving)
+
+Module Name: Better Internet Email
+
+Developer: Sysop Network
+
+Requires:
+Replaces:
+
+Install:
+
+Online user manual: SNBIEMLR.RLN
+
+DLLs: SNBIEMLR
+MSGs: SNBIEMLR
+
+Btrieve page size: 2048
+Btrieve files:     1
+
+Cleanup:
+
+Event-1:
+Event-2:
+Event-3:
+Event-4:
+
+Add-On Utility:
